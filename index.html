@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b766e">
+  <meta name="description" content="Jaipur Care Dental & Clinic — a sample mobile-first clinic website demo for Jhotwara, Jaipur.">
+  <title>Jaipur Care Dental & Clinic | Jhotwara, Jaipur</title>
+  <style>
+    :root {
+      --ink: #173331;
+      --muted: #607573;
+      --brand: #0b766e;
+      --brand-dark: #075d57;
+      --mint: #e9f6f2;
+      --cream: #fbfaf6;
+      --line: #e2ebe7;
+      --white: #fff;
+      --shadow: 0 16px 45px rgba(20, 67, 61, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-bottom: 82px;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 36px, 1080px); margin-inline: auto; }
+    .demo-strip { padding: 8px 16px; text-align: center; color: #64736f; background: #f1f3ee; font-size: .75rem; letter-spacing: .02em; }
+    .demo-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid #dce6df; border-radius: 999px; background: #fff; }
+    .demo-dot { width: 6px; height: 6px; border-radius: 50%; background: #d49a3a; }
+    header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(226,235,231,.8); background: rgba(251,250,246,.92); backdrop-filter: blur(14px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 14px; color: white; background: var(--brand); font-size: 1.3rem; font-weight: 800; }
+    .brand-name { font-weight: 800; font-size: .94rem; line-height: 1.2; letter-spacing: -.025em; }
+    .brand-place { color: var(--muted); font-size: .75rem; margin-top: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { color: white; background: var(--brand); box-shadow: 0 8px 20px rgba(11,118,110,.18); }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-light { color: var(--brand-dark); background: var(--mint); }
+    .nav-cta { min-height: 42px; padding-inline: 14px; font-size: .78rem; white-space: nowrap; }
+    .hero { position: relative; overflow: hidden; padding: 58px 0 54px; background: radial-gradient(circle at 90% 12%, #d9eee6 0, transparent 34%), linear-gradient(135deg, #f6fbf7, #f4f8f3 58%, #eaf5ef); }
+    .hero-grid { display: grid; gap: 34px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-size: .76rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1 { max-width: 680px; margin: 15px 0 16px; font-size: clamp(2.35rem, 8vw, 4.5rem); line-height: 1.05; letter-spacing: -.065em; }
+    h1 span { color: var(--brand); }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.03rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .micro-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 23px; color: #607573; font-size: .78rem; }
+    .micro-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-art { position: relative; min-height: 280px; display: grid; place-items: center; }
+    .art-card { width: min(100%, 360px); aspect-ratio: 1.12; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.8); border-radius: 34px; background: linear-gradient(145deg, #d5eee5, #f9fffb); box-shadow: var(--shadow); }
+    .art-circle { width: 190px; height: 190px; display: grid; place-items: center; border: 1px solid rgba(11,118,110,.12); border-radius: 50%; background: rgba(255,255,255,.68); color: var(--brand); font-size: 7rem; box-shadow: 0 18px 55px rgba(11,118,110,.12); }
+    .float-note { position: absolute; padding: 12px 15px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: var(--shadow); font-size: .8rem; font-weight: 750; }
+    .float-note small { display: block; color: var(--muted); font-size: .68rem; font-weight: 500; }
+    .note-top { top: 23px; right: 4px; }
+    .note-bottom { bottom: 18px; left: 0; }
+    section { padding: 66px 0; }
+    .section-head { max-width: 620px; margin-bottom: 28px; }
+    .section-kicker { color: var(--brand); font-size: .75rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 8px 0 9px; font-size: clamp(1.8rem, 6vw, 2.65rem); line-height: 1.12; letter-spacing: -.05em; }
+    .section-intro { margin: 0; color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .service-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 7px 24px rgba(20,67,61,.035); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--mint); font-size: 1.45rem; }
+    .service-card h3 { margin: 16px 0 5px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .service-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--brand-dark); font-size: .79rem; font-weight: 800; }
+    .service-meta span:last-child { color: var(--muted); font-weight: 600; }
+    .why { background: #f0f7f3; }
+    .trust-grid { display: grid; gap: 14px; }
+    .trust-item { display: flex; gap: 14px; padding: 20px; border: 1px solid #dfebe4; border-radius: 18px; background: rgba(255,255,255,.72); }
+    .trust-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: white; color: var(--brand); font-weight: 900; }
+    .trust-item h3 { margin: 0 0 3px; font-size: .98rem; }
+    .trust-item p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .location-card { display: grid; gap: 22px; padding: 25px; border: 1px solid var(--line); border-radius: 26px; background: white; box-shadow: var(--shadow); }
+    .location-details { display: grid; gap: 15px; }
+    .detail-row { display: flex; gap: 12px; align-items: flex-start; }
+    .detail-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 12px; background: var(--mint); }
+    .detail-row strong { display: block; font-size: .9rem; }
+    .detail-row span { color: var(--muted); font-size: .83rem; }
+    .map-placeholder { min-height: 190px; display: grid; place-items: center; padding: 20px; border-radius: 18px; text-align: center; color: var(--brand-dark); background: radial-gradient(circle at 50% 50%, #fff 0 5%, transparent 5.5%), linear-gradient(35deg, transparent 46%, #d8e8df 47% 50%, transparent 51%), linear-gradient(145deg, #e7f3ec, #d8ece2); }
+    .map-placeholder strong { display: block; margin-top: 8px; }
+    .map-placeholder span { color: var(--muted); font-size: .78rem; }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    footer { padding: 26px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; text-align: center; }
+    .sticky-actions { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 11px 18px calc(11px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(14px); }
+    .sticky-actions .btn { min-height: 48px; }
+    @media (min-width: 640px) {
+      body { padding-bottom: 0; }
+      .hero { padding: 82px 0 76px; }
+      .hero-grid { grid-template-columns: 1.1fr .9fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+      .location-card { grid-template-columns: 1fr .9fr; align-items: center; padding: 32px; }
+      .sticky-actions { display: none; }
+    }
+    @media (min-width: 900px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+      section { padding: 82px 0; }
+      .nav { min-height: 78px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">
+    <span class="demo-badge"><span class="demo-dot"></span> Sample Demo Layout</span>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Jaipur Care Dental and Clinic home">
+        <span class="brand-mark" aria-hidden="true">✚</span>
+        <span>
+          <span class="brand-name">Jaipur Care Dental<br>&amp; Clinic</span>
+          <span class="brand-place">Jhotwara, Jaipur</span>
+        </span>
+      </a>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/919800000000?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">Book on WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your smile, cared for</div>
+          <h1>Dental care that fits <span>your day.</span></h1>
+          <p class="hero-copy">Booking a dental visit should be simple. Choose a service, message our clinic on WhatsApp, and request an appointment in just a few taps.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/919800000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment." target="_blank" rel="noopener noreferrer">💬 Book an Appointment</a>
+            <a class="btn btn-light" href="#services">Explore Services <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="micro-trust">
+            <span>✓ Easy WhatsApp booking</span>
+            <span>✓ Convenient local care</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative dental care illustration">
+          <div class="art-card">
+            <div class="art-circle" aria-hidden="true">☻</div>
+            <div class="float-note note-top">A brighter smile<small>Starts with a checkup</small></div>
+            <div class="float-note note-bottom">📍 Jhotwara, Jaipur<small>Local clinic demo</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Our services</div>
+          <h2>Care for every kind of smile.</h2>
+          <p class="section-intro">Explore common dental services and send us a message to ask about availability. Prices below are illustrative demo content.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🦷</div>
+            <h3>Dental Checkup</h3>
+            <p>A routine oral health assessment and guidance on next steps.</p>
+            <div class="service-meta"><span>From ₹300*</span><span>20–30 min</span></div>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">✨</div>
+            <h3>Teeth Cleaning</h3>
+            <p>Professional cleaning to help remove plaque and surface deposits.</p>
+            <div class="service-meta"><span>From ₹800*</span><span>30–45 min</span></div>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">➕</div>
+            <h3>Root Canal</h3>
+            <p>Assessment and treatment planning for teeth with deeper infection.</p>
+            <div class="service-meta"><span>From ₹2,500*</span><span>As advised</span></div>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">😁</div>
+            <h3>Aligners</h3>
+            <p>Consultation to discuss options for a straighter, more confident smile.</p>
+            <div class="service-meta"><span>Consultation*</span><span>20–30 min</span></div>
+          </article>
+        </div>
+        <p style="margin:16px 2px 0;color:var(--muted);font-size:.74rem;">*Demo prices only. Confirm actual services, fees, treatment suitability and timings directly with the clinic.</p>
+      </div>
+    </section>
+
+    <section class="why" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Simple from start to finish</div>
+          <h2>Your visit, made easier.</h2>
+          <p class="section-intro">A straightforward experience, from your first message to your clinic visit.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">01</div>
+            <div><h3>Message in a tap</h3><p>Ask about a service or request an appointment through WhatsApp.</p></div>
+          </article>
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">02</div>
+            <div><h3>Clear next steps</h3><p>Confirm availability, consultation details and pricing with the clinic.</p></div>
+          </article>
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">03</div>
+            <div><h3>Local convenience</h3><p>Find clinic location and contact details in one easy-to-use page.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Find us</div>
+          <h2>Visit us in Jhotwara.</h2>
+          <p class="section-intro">Planning a visit? Contact the clinic first to confirm the address and today's hours.</p>
+        </div>
+        <div class="location-card">
+          <div>
+            <div class="location-details">
+              <div class="detail-row"><div class="detail-icon" aria-hidden="true">📍</div><div><strong>Location</strong><span>Jhotwara, Jaipur, Rajasthan, India</span></div></div>
+              <div class="detail-row"><div class="detail-icon" aria-hidden="true">🕒</div><div><strong>Clinic hours</strong><span>Demo hours: Mon–Sat, 10:00 AM–8:00 PM<br>Sunday: By appointment</span></div></div>
+              <div class="detail-row"><div class="detail-icon" aria-hidden="true">📞</div><div><strong>Contact</strong><span>+91 98000 00000 (demo number)</span></div></div>
+            </div>
+            <div class="location-actions">
+              <a class="btn btn-primary" href="https://wa.me/919800000000?text=Hello%2C%20please%20share%20your%20clinic%20address%20and%20available%20appointment%20slots." target="_blank" rel="noopener noreferrer">Ask for Directions</a>
+              <a class="btn btn-light" href="tel:+919800000000">Call Clinic</a>
+            </div>
+          </div>
+          <div class="map-placeholder" role="img" aria-label="Decorative map placeholder for Jhotwara, Jaipur">
+            <div><span style="font-size:2rem" aria-hidden="true">📍</span><strong>Jhotwara, Jaipur</strong><span>Replace with the clinic's verified map link</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Jaipur Care Dental &amp; Clinic · Sample Demo Layout</div>
+  </footer>
+
+  <div class="sticky-actions" aria-label="Quick contact actions">
+    <a class="btn btn-primary" href="https://wa.me/919800000000?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+    <a class="btn btn-light" href="tel:+919800000000">☎ Call</a>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
